@@ -16,7 +16,7 @@
 
 ## 安装
 
-到 Releases 下载最新的 `Biggame Setup x.y.z.exe`，双击安装即可。
+到 **[Releases](https://github.com/bigbigee/Biggame/releases)** 下载最新的安装包（`Biggame.Setup.x.y.z.exe`），双击安装即可。
 
 当前版本：**2.0.3**
 
