@@ -4,6 +4,21 @@
 
 <img src="assets/icon.png" width="128" alt="Biggame icon">
 
+![Biggame 主界面](docs/screenshots/home.jpg)
+
+## 界面
+
+<table>
+<tr>
+<td><img src="docs/screenshots/arc.jpg" alt="环形主页"><br><sub>环形主页</sub></td>
+<td><img src="docs/screenshots/settings.jpg" alt="设置"><br><sub>设置 · 外观与音频自动切换</sub></td>
+</tr>
+<tr>
+<td><img src="docs/screenshots/art.jpg" alt="封面与背景"><br><sub>封面与背景自定义</sub></td>
+<td><img src="docs/screenshots/drawer.jpg" alt="游戏库排序"><br><sub>游戏库排序</sub></td>
+</tr>
+</table>
+
 ## 功能
 
 - **游戏库**：扫描本地文件夹、导入 Steam 库，也可手动添加 exe 或快捷方式；封面与背景图可自定义，支持 3:4 封面、16:9 静态图 / mp4 / webm 视频背景
