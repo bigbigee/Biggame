@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; img-src 'self' data: file: blob:; style-src 'self' 'unsafe-inline'; script-src 'self' blob:; worker-src 'self' blob:;" />
+  <title>Biggame 游戏中心</title>
+  <link rel="stylesheet" href="game.css" />
+</head>
+<body data-page="game">
+  <div class="gapp">
+
+    <!-- 背景大图：铺满整个窗口（含顶栏底栏区域）；支持视频背景 -->
+    <div class="ghero-bg" id="heroBg"></div>
+    <video class="ghero-bg ghvideo" id="heroVid" muted loop autoplay playsinline></video>
+
+    <!-- 顶栏：返回 + 筛选 + 排序 + 窗口控制 -->
+    <header class="gtop">
+      <div class="gtop-left">
+        <div class="glogo gbrand" title="Biggame">
+          <img src="../assets/icon.png" alt="" draggable="false" />
+        </div>
+
+        <div class="gchips">
+          <button class="gchip active" id="chipAll">游戏库 <b id="countAll">0</b></button>
+        </div>
+
+        <div class="gtools">
+          <button class="gtool" id="steamBtn" title="导入 Steam 游戏库">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658c.545-.371 1.203-.59 1.912-.59.063 0 .125.004.188.006l2.861-4.142V8.91c0-2.495 2.028-4.524 4.524-4.524 2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396-1.635 0-3.016-1.173-3.331-2.727L.436 15.27C1.862 20.307 6.486 24 11.979 24c6.627 0 11.999-5.373 11.999-12S18.605 0 11.979 0zM7.54 18.21l-1.473-.61c.262.543.714.999 1.314 1.25 1.297.539 2.793-.076 3.332-1.375.263-.63.264-1.319.005-1.949s-.75-1.121-1.377-1.383c-.624-.26-1.29-.249-1.878-.03l1.523.63c.956.4 1.409 1.5 1.009 2.455-.397.957-1.497 1.41-2.454 1.012H7.54zm11.415-9.303c0-1.662-1.353-3.015-3.015-3.015-1.665 0-3.015 1.353-3.015 3.015 0 1.665 1.35 3.015 3.015 3.015 1.663 0 3.015-1.35 3.015-3.015zm-5.273-.005c0-1.252 1.013-2.266 2.265-2.266 1.249 0 2.266 1.014 2.266 2.266 0 1.251-1.017 2.265-2.266 2.265-1.253 0-2.265-1.014-2.265-2.265z"/></svg>
+          </button>
+          <button class="gtool" id="scanBtn" title="扫描文件夹，自动识别游戏">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3.5"/></svg>
+          </button>
+          <button class="gtool" id="addGameBtn" title="添加游戏">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="gwin">
+        <div class="arc-counter">
+          <b id="arcCur">01</b><span class="arc-slash">/</span><span id="arcTotal">00</span>
+        </div>
+        <button id="gsetBtn" title="游戏中心设置"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
+        <button id="winFull" title="全屏（连任务栏一起盖住 / F11 / 手柄 Start）"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V5a1 1 0 0 1 1-1h4M20 9V5a1 1 0 0 0-1-1h-4M4 15v4a1 1 0 0 0 1 1h4M20 15v4a1 1 0 0 1-1 1h-4"/></svg></button>
+        <button id="winMin" title="最小化"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/></svg></button>
+        <button id="winMax" title="最大化"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="1.5"/></svg></button>
+        <button id="winClose" class="win-close" title="关闭"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+      </div>
+    </header>
+
+    <!-- 英雄区：选中游戏详情 -->
+    <section class="ghero">
+      <div class="ghero-inner hero-anim">
+        <h1 id="heroName">游戏中心</h1>
+        <div class="gstats" id="gstats" hidden>
+          <div class="gstat"><label>游戏时长</label><b id="statPlay">-</b></div>
+          <div class="gstat"><label>最后运行</label><b id="statLast">-</b></div>
+        </div>
+        <div class="ghero-btns" id="heroBtns" hidden>
+          <button class="glaunch" id="launchBtn">启动游戏</button>
+          <button class="gmore" id="moreBtn" title="更多操作">···</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 封面带 -->
+    <div class="gcovers-wrap">
+      <div class="gcovers" id="covers"></div>
+    </div>
+
+    <!-- 环形主页（第二种主页风格，设置里切换）：封面沿弧线铺开 -->
+    <section class="garc" id="arcView" hidden>
+      <div class="arc-bg" id="arcBgA"></div>
+      <div class="arc-bg arc-bg2" id="arcBgB"></div>
+      <div class="arc-veil"></div>
+      <div class="arc-floor"></div>
+      <div class="arc-pool"></div>
+
+      <div class="arc-hero" id="arcHero">
+        <h1 class="arc-title" id="arcTitle">—</h1>
+        <div class="arc-sub" id="arcSub"></div>
+        <div class="arc-actions">
+          <button class="arc-btn primary" id="arcPlay">启动游戏</button>
+        </div>
+      </div>
+
+      <div class="arc-rail" id="arcRail"></div>
+    </section>
+
+    <!-- 底栏已移除：总时长与操作按钮并入顶栏 -->
+  </div>
+
+  <!-- 游戏库排序抽屉（点「全部」从底部弹出） -->
+  <div class="drawer-mask" id="drawerMask">
+    <div class="gdrawer" id="gdrawer">
+      <div class="gdrawer-head">
+        <div>
+          <div class="gdrawer-title">游戏库排序</div>
+        </div>
+        <div class="gdrawer-actions">
+          <button class="gsort-reset" id="autoSortBtn" title="清空自定义顺序，恢复按最近游玩自动排序">自动排序</button>
+          <button class="gdrawer-close" id="drawerClose" title="关闭">✕</button>
+        </div>
+      </div>
+      <div class="gdrawer-list" id="drawerList"></div>
+    </div>
+  </div>
+
+  <!-- 重命名弹窗 -->
+  <div class="gmodal-mask" id="modalMask">
+    <div class="gmodal">
+      <div class="gmodal-title">重命名游戏</div>
+      <input class="gmodal-input" id="renameInput" maxlength="40" />
+      <div class="gmodal-btns">
+        <button class="gmodal-btn" id="renameCancel">取消</button>
+        <button class="gmodal-btn primary" id="renameOk">确定</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 调整图片弹窗（封面 + 背景图合并，框选可移动/缩放） -->
+  <div class="gmodal-mask" id="artMask">
+    <div class="gmodal gmodal-art" id="artModal">
+      <div class="art-drag" id="artDrag">
+        封面与背景
+      </div>
+      <div class="art-sections">
+        <div class="art-section">
+          <div class="art-label">封面</div>
+          <div class="crop-stage" id="cropStageCover">
+            <img id="cropImgCover" draggable="false" alt="" />
+            <div class="crop-box" id="cropBoxCover" hidden>
+              <span class="h h-tl"></span><span class="h h-tr"></span>
+              <span class="h h-bl"></span><span class="h h-br"></span>
+            </div>
+            <div class="crop-none" id="noneCover" hidden>未设置封面图</div>
+          </div>
+          <label class="art-up-row" id="upCoverRow">
+            <input type="file" id="upCoverFile" accept=".jpg,.jpeg,.png,.webp,.bmp" hidden />
+            <span id="upCoverText">上传 / 重新上传封面图</span>
+          </label>
+        </div>
+        <div class="art-section">
+          <div class="art-label">背景图</div>
+          <div class="crop-stage" id="cropStageHero">
+            <img id="cropImgHero" draggable="false" alt="" />
+            <div class="crop-box" id="cropBoxHero" hidden>
+              <span class="h h-tl"></span><span class="h h-tr"></span>
+              <span class="h h-bl"></span><span class="h h-br"></span>
+            </div>
+            <div class="crop-none" id="noneHero" hidden>未设置背景图</div>
+            <div class="crop-video" id="videoHero" hidden>
+              <video id="videoHeroEl" muted loop playsinline preload="metadata"></video>
+            </div>
+          </div>
+          <label class="art-up-row" id="upHeroRow">
+            <input type="file" id="upHeroFile" accept=".jpg,.jpeg,.png,.webp,.bmp,.mp4,.webm" hidden />
+            <span id="upHeroText">上传 / 重新上传背景图（图片或视频）</span>
+          </label>
+        </div>
+      </div>
+      <div class="gmodal-btns">
+        <button class="gmodal-btn" id="artReset">重置</button>
+        <button class="gmodal-btn" id="artCancel">取消</button>
+        <button class="gmodal-btn primary" id="artOk">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="gmodal-mask" id="setMask">
+    <div class="gmodal gmodal-set" id="setModal">
+      <div class="gmodal-head">
+        <div class="gmodal-title">设置</div>
+        <button class="gmodal-x" id="setClose" title="关闭（Esc）">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="set-body">
+        <div class="set-cols">
+          <div class="set-col">
+            <div class="aset">
+              <div class="aset-h">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>
+                <div class="aset-t">
+                  <b>外观</b>
+                </div>
+              </div>
+              <div class="aset-b">
+                <div class="set-row">
+                  <label>主页风格</label>
+                  <div class="seg" id="setLayout">
+                    <button class="seg-btn on" data-v="classic">经典</button>
+                    <button class="seg-btn" data-v="arc">环形</button>
+                  </div>
+                </div>
+                <div class="set-row">
+                  <label>封面大小</label>
+                  <input type="range" id="setCardScale" min="80" max="150" step="2" />
+                  <b id="setCardScaleVal">100%</b>
+            </div>
+                <div class="set-row">
+                  <label>背景亮度</label>
+                  <input type="range" id="setOpacity" min="0.3" max="1" step="0.02" />
+                  <b id="setOpacityVal">62%</b>
+            </div>
+                <div class="set-row">
+                  <label>视频背景</label>
+                  <button class="gmodal-btn set-toggle" id="setVideo">开启</button>
+            </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="set-col">
+            <div class="aset" id="aset">
+              <div class="aset-h">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><path d="M4 14a2 2 0 0 1 2-2h1v6H6a2 2 0 0 1-2-2z"/><path d="M20 14a2 2 0 0 0-2-2h-1v6h1a2 2 0 0 0 2-2z"/></svg>
+                <div class="aset-t">
+                  <b>音频输出</b>
+                </div>
+                <button class="asw" id="setAudioOn" aria-pressed="false"><span></span></button>
+              </div>
+              <div class="aset-b">
+                <div class="arow">
+                  <span class="alab">无游戏时</span>
+                  <select class="set-sel" id="setAudioIdle"></select>
+                </div>
+                <div class="arow">
+                  <span class="alab">游戏运行时</span>
+                  <select class="set-sel" id="setAudioGame"></select>
+                </div>
+                <div class="arow">
+                  <span class="alab">退出后</span>
+                  <div class="seg mini" id="setAudioDelay">
+                    <button class="seg-btn" data-v="0">立即</button>
+                    <button class="seg-btn" data-v="5000">延迟 5 秒</button>
+                  </div>
+                </div>
+                <div class="arow">
+                  <button class="alink" id="setAudioTest">试一下设备</button>
+                </div>
+                <div class="aset-sub"><b id="setAudioCount">0 / 0</b></div>
+                <div class="audio-games" id="setAudioGames"><em>读取中…</em></div>
+                <div class="aset-note" id="setAudioNote"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="gamepad.js"></script>
+  <script src="arc.js"></script>
+  <script src="game.js"></script>
+  <script type="module" src="glass-init.js"></script>
+</body>
+</html>

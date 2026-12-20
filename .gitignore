@@ -1,0 +1,18 @@
+# 依赖与打包产物
+node_modules/
+dist/
+dist-*/
+*.log
+
+# 运行时/临时文件
+userdata/
+*.miora
+.DS_Store
+Thumbs.db
+
+# 内部交接文档 / 已废弃的任务栏引擎与资源
+交接说明.md
+taskbar.js
+vendor/TranslucentTB/
+assets/icon-old.png
+assets/icon-lightblue.png

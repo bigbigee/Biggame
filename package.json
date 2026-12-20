@@ -1,0 +1,67 @@
+{
+  "name": "biggame",
+  "version": "2.0.3",
+  "description": "Biggame 游戏中心 (Electron)",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis"
+  },
+  "devDependencies": {
+    "@electron/asar": "^4.3.1",
+    "electron": "^33.2.0",
+    "electron-builder": "^26.18.1",
+    "pngjs": "^7.0.0"
+  },
+  "dependencies": {
+    "ffmpeg-static": "^5.3.0",
+    "koffi": "^3.3.7",
+    "pinyin-match": "^1.2.4"
+  },
+  "build": {
+    "appId": "com.biggame.launcher",
+    "directories": {
+      "output": "dist",
+      "buildResources": "assets"
+    },
+    "files": [
+      "audio.js",
+      "main.js",
+      "taskbar.js",
+      "preload.js",
+      "package.json",
+      "renderer/**/*",
+      "assets/icon.png",
+      "vendor/**/*",
+      "!**/*.md",
+      "!tools-*",
+      "icon-extractor.js"
+    ],
+    "asarUnpack": [
+      "vendor/**/*"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/icon-square.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Biggame",
+      "uninstallDisplayName": "Biggame",
+      "language": "2052",
+      "deleteAppDataOnUninstall": false
+    }
+  },
+  "productName": "Biggame"
+}
